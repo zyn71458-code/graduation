@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كل عام وأنتِ بخير ✨</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fff5f7 0%, #fce7f3 50%, #f3e8ff 100%);
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --primary: #db2777;
+      --primary-hover: #be185d;
+      --secondary: #9333ea;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --shadow: 0 15px 35px rgba(219, 39, 119, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+
+    .welcome-screen {
+      text-align: center;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      padding: 45px 30px;
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      max-width: 440px;
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      animation: fadeIn 0.8s ease;
+    }
+
+    .envelope-icon {
+      font-size: 4.5rem;
+      margin-bottom: 16px;
+      display: inline-block;
+      animation: float 2.5s ease-in-out infinite;
+    }
+
+    .welcome-screen h1 {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .welcome-screen p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(219, 39, 119, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(219, 39, 119, 0.4);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+
+    .main-content {
+      display: none;
+      max-width: 650px;
+      width: 100%;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border-radius: 28px;
+      padding: 36px 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      animation: slideUp 0.7s ease forwards;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: #fce7f3;
+      color: var(--primary);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .main-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+
+    .main-title span {
+      color: var(--primary);
+    }
+
+
+    .message-box {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 28px;
+      border-right: 4px solid var(--primary);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+      min-height: 160px;
+    }
+
+    .typed-text {
+      font-size: 1.12rem;
+      line-height: 1.9;
+      color: #374151;
+      white-space: pre-line;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background-color: var(--primary);
+      vertical-align: middle;
+      animation: blink 0.8s infinite;
+    }
+
+
+    .cards-section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text-main);
+      text-align: center;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .wish-card {
+      background: linear-gradient(145deg, #ffffff, #fdf2f8);
+      border: 1px solid #fbcfe8;
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      min-height: 130px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wish-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(219, 39, 119, 0.1);
+    }
+
+    .wish-card .icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .wish-card .label {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.98rem;
+    }
+
+    .wish-card .secret {
+      display: none;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      line-height: 1.6;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .wish-card.revealed {
+      background: #ffffff;
+      border-color: var(--secondary);
+    }
+
+    .wish-card.revealed .icon,
+    .wish-card.revealed .label {
+      display: none;
+    }
+
+    .wish-card.revealed .secret {
+      display: block;
+    }
+
+    /* أزرار التحكم السفلية */
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn-secondary {
+      background: #fdf2f8;
+      color: var(--primary);
+      border: 1px solid #fbcfe8;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #fce7f3;
+    }
+
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .main-content {
+        padding: 26px 18px;
+      }
+
+      .main-title {
+        font-size: 1.65rem;
+      }
+
+      .typed-text {
+        font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <div class="welcome-screen" id="welcomeScreen">
+    <div class="envelope-icon">💌</div>
+    <h1>إلكم رسالة خاصة اليوم!</h1>
+    <p>حبيت تتكرمو بطريقة مختلفة شوي <br> جاهزين تشوفو التكريم</p>
+    <button class="btn-primary" onclick="openGift()">افتحو الرسالة ✨</button>
+  </div>
+
+
+  <div class="main-content" id="mainContent">
+    <div class="header-badge">يوم تفوقكم</div>
+
+    <h1 class="main-title"> يوم تفوقكم غير😁<span id="herName"></span> </h1>
+
+    <div class="message-box">
+      <div class="typed-text" id="typedText"></div><span class="cursor" id="cursor"></span>
+    </div>
+
+    <h3 class="cards-section-title">اضغطي على كل بطاقة لتشوفي شو مخبى فيها 👇</h3>
+    <div class="cards-grid">
+      <div class="wish-card" onclick="revealCard(this)">
+        <div class="icon">🌟</div>
+        <div class="label">أمنيتي الكم</div>
+        <div class="secret">بتمنالكم تفوق دائم بكل حياتكم وتحققو كل احلامكم وامنياكتم وتبقو بخير دائما</div>
+      </div>
+
+      <div class="wish-card" onclick="revealCard(this)">
+        <div class="icon">🤍</div>
+        <div class="label">ليش وجودكم مهم</div>
+        <div class="secret">لأنكم قادرين تكونو مبدعين بكل مكان انتو فيه وتحققو انجازات حلوة وتعطو اي مكان انتو فيه طاقة
+          حلوة</div>
+      </div>
+
+      <div class="wish-card" onclick="revealCard(this)">
+        <div class="icon">🎁</div>
+        <div class="label">وعد </div>
+        <div class="secret">رح ساعدكم تحققو احلامكم وكون معكم وجنبكم</div>
+      </div>
+    </div>
+
+    <div class="footer-actions">
+      <button class="btn-primary" onclick="launchConfetti()">احتفلو🎉</button>
+      <button class="btn-secondary" onclick="skipTyping()">إظهار نص الرسالة</button>
+    </div>
+  </div>
+
+  <script>
+
+    const HER_NAME = "طالباتي";
+    const MESSAGE_LINES = `الى الطالبات اللواتي حملن رسالة العلم بحب
+الى من جعلو تفوقهم فخرا لهم
+نلتم بتفوقكم اليوم نتائج اجتهادكم
+شكرا لكم🤍
+اسماؤكم تنير كل مكان تكون فيه
+الاولى على طالبات السابع
+الاولى على طالبات الثامن
+الاولى على طالبات العاشر الادبي
+الاولى على طالبات العاشر العلمي
+الاولى على طالبات الحادي عشر العلمي
+الاولى على طالبات البكالوريا التجاري
+معلمكم :احمد زين الدين`;
+
+
+
+
+
+
+
+
+
+
+
+    document.getElementById("herName").textContent = HER_NAME;
+
+    let charIndex = 0;
+    let typingTimer = null;
+    const typingSpeed = 38; // سرعة الكتابة بالمللي ثانية
+
+    function openGift() {
+      document.getElementById("welcomeScreen").style.display = "none";
+      document.getElementById("mainContent").style.display = "block";
+      launchConfetti();
+      startTyping();
+    }
+
+    function startTyping() {
+      const target = document.getElementById("typedText");
+      if (charIndex < MESSAGE_LINES.length) {
+        target.textContent += MESSAGE_LINES.charAt(charIndex);
+        charIndex++;
+        typingTimer = setTimeout(startTyping, typingSpeed);
+      } else {
+        document.getElementById("cursor").style.display = "none";
+      }
+    }
+
+    function skipTyping() {
+      clearTimeout(typingTimer);
+      document.getElementById("typedText").textContent = MESSAGE_LINES;
+      document.getElementById("cursor").style.display = "none";
+      charIndex = MESSAGE_LINES.length;
+    }
+
+    function revealCard(cardElement) {
+      cardElement.classList.toggle("revealed");
+    }
+
+    function launchConfetti() {
+      if (typeof confetti === "function") {
+        confetti({
+          particleCount: 90,
+          spread: 75,
+          origin: {y: 0.6}
+        });
+      }
+    }
+  </script>
+</body>
+
+</html>
+
+```
+
+<script> والموبايل(عبر أدوات المطور F12).
